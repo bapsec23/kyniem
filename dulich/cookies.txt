@@ -1,0 +1,5 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+wall.vn	TRUE	/	FALSE	1999999999	JSESSIONID	st2_GaK5PJ7j2KqkZqg_S4DMQyoOc4mZvkX-avT6gSfkBmbqYrkL!1747886616!1404040133
+wall.vn	TRUE	/	FALSE	1999999999	BIGipServerLANDINGPAGE.app~LANDINGPAGE_pool	rd1o00000000000000000000ffff757a7f2bo7788
+

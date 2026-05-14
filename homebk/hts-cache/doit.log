@@ -1,0 +1,8 @@
+https://preview.ldpdemo.com/62ad3554bc53d700d65f8d49 -O ./home -F "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36        (KHTML, like Gecko) Chrome/120.0 Safari/537.36" -b1 -%X "Cookie: LADI_FFD=eyJwdiI6eyJlIjoxNzk1Njc3NzY3LCJ2Ijo0fX0=; _timenow=1764140079293; LADI_PAGE_PREVIEW=1; LADI_UNIQUE_ID=7b434e21-a0ba-4d73-b154-ed1a7909f14e" -r3 -s0 -v
+File generated automatically on Wed, 26 Nov 2025 02:23:21, do NOT edit
+
+To update a mirror, just launch httrack without any parameters
+The existing cache will be used (and modified)
+To have other options, retype all parameters and launch HTTrack
+To continue an interrupted mirror, just launch httrack without any parameters
+
