@@ -4909,6 +4909,222 @@
       run();
     })();
   </script>
+
+  <!-- ===== WEDDING LIGHTBOX ===== -->
+  <style>
+    #wlb-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+      animation: wlb-fadein 0.25s ease;
+    }
+    #wlb-overlay.wlb-open { display: flex; }
+    @keyframes wlb-fadein {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    #wlb-img-wrap {
+      position: relative;
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: wlb-zoomin 0.3s cubic-bezier(.22,.61,.36,1);
+    }
+    @keyframes wlb-zoomin {
+      from { transform: scale(0.82); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+    #wlb-img {
+      max-width: 88vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+      display: block;
+      transition: opacity 0.2s;
+    }
+    #wlb-close {
+      position: fixed;
+      top: 16px; right: 20px;
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+      z-index: 1000000;
+    }
+    #wlb-close:hover { background: rgba(231,82,128,0.7); transform: rotate(90deg); }
+    .wlb-arrow {
+      position: fixed;
+      top: 50%; transform: translateY(-50%);
+      width: 50px; height: 50px;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.25);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.25s;
+      z-index: 1000000;
+      user-select: none;
+    }
+    .wlb-arrow:hover { background: rgba(231,82,128,0.6); }
+    #wlb-prev { left: 14px; }
+    #wlb-next { right: 14px; }
+    #wlb-prev:hover { transform: translateY(-50%) translateX(-3px); }
+    #wlb-next:hover { transform: translateY(-50%) translateX(3px); }
+    #wlb-counter {
+      position: fixed;
+      bottom: 18px; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.65);
+      font-size: 13px;
+      font-family: 'Open Sans', sans-serif;
+      letter-spacing: 1px;
+      pointer-events: none;
+    }
+    #wlb-caption {
+      position: fixed;
+      bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      letter-spacing: 1px;
+      pointer-events: none;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+  </style>
+
+  <div id="wlb-overlay">
+    <button id="wlb-close" title="Đóng (Esc)">&#x2715;</button>
+    <button class="wlb-arrow" id="wlb-prev" title="Ảnh trước">&#8249;</button>
+    <div id="wlb-img-wrap">
+      <img id="wlb-img" src="" alt="Ảnh cưới">
+    </div>
+    <button class="wlb-arrow" id="wlb-next" title="Ảnh tiếp">&#8250;</button>
+    <div id="wlb-caption">💕 KhoiNga Wedding</div>
+    <div id="wlb-counter"></div>
+  </div>
+
+  <script>
+    (function () {
+      var overlay  = document.getElementById('wlb-overlay');
+      var img      = document.getElementById('wlb-img');
+      var btnClose = document.getElementById('wlb-close');
+      var btnPrev  = document.getElementById('wlb-prev');
+      var btnNext  = document.getElementById('wlb-next');
+      var counter  = document.getElementById('wlb-counter');
+
+      var imgs = [];   // all image URLs found on page
+      var cur  = 0;
+
+      /* Collect all .ladi-image-background elements that have a background-image */
+      function collectImages() {
+        imgs = [];
+        var nodes = document.querySelectorAll('.ladi-image .ladi-image-background');
+        nodes.forEach(function (el) {
+          var bg = window.getComputedStyle(el).backgroundImage;
+          if (bg && bg !== 'none') {
+            var m = bg.match(/url\(["']?([^"')]+)["']?\)/);
+            if (m && m[1]) {
+              imgs.push({ url: m[1], el: el });
+            }
+          }
+        });
+      }
+
+      function show(index) {
+        collectImages();
+        if (!imgs.length) return;
+        cur = ((index % imgs.length) + imgs.length) % imgs.length;
+        img.style.opacity = '0';
+        img.src = imgs[cur].url;
+        img.onload = function () { img.style.opacity = '1'; };
+        counter.textContent = (cur + 1) + ' / ' + imgs.length;
+        overlay.classList.add('wlb-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        overlay.classList.remove('wlb-open');
+        document.body.style.overflow = '';
+        img.src = '';
+      }
+
+      /* Click handler on any image */
+      document.addEventListener('click', function (e) {
+        var el = e.target;
+        var bg = null;
+
+        /* Walk up to find a .ladi-image-background or .ladi-image */
+        while (el && el !== document.body) {
+          var computed = window.getComputedStyle(el).backgroundImage;
+          if (el.classList.contains('ladi-image-background') && computed && computed !== 'none') {
+            bg = computed;
+            break;
+          }
+          if (el.classList.contains('ladi-image')) {
+            var child = el.querySelector('.ladi-image-background');
+            if (child) {
+              var cb = window.getComputedStyle(child).backgroundImage;
+              if (cb && cb !== 'none') { bg = cb; el = child; break; }
+            }
+          }
+          el = el.parentElement;
+        }
+
+        if (!bg) return;
+
+        collectImages();
+        var m = bg.match(/url\(["']?([^"')]+)["']?\)/);
+        if (!m) return;
+
+        var clickedUrl = m[1];
+        var foundIdx = imgs.findIndex(function (item) { return item.url === clickedUrl; });
+        show(foundIdx >= 0 ? foundIdx : 0);
+      });
+
+      btnClose.addEventListener('click', close);
+      btnPrev.addEventListener('click',  function () { show(cur - 1); });
+      btnNext.addEventListener('click',  function () { show(cur + 1); });
+
+      /* Close when clicking outside image */
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) close();
+      });
+
+      /* Keyboard navigation */
+      document.addEventListener('keydown', function (e) {
+        if (!overlay.classList.contains('wlb-open')) return;
+        if (e.key === 'Escape')     close();
+        if (e.key === 'ArrowLeft')  show(cur - 1);
+        if (e.key === 'ArrowRight') show(cur + 1);
+      });
+
+      /* Add pointer cursor + subtle hover on all images */
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.ladi-image').forEach(function (el) {
+          el.style.cursor = 'zoom-in';
+        });
+      });
+    })();
+  </script>
+  <!-- ===== END WEDDING LIGHTBOX ===== -->
+
 </body>
 <!-- Mirrored from preview.ldpdemo.com/622efeb65cadca00144e330e by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 26 Nov 2025 07:52:55 GMT -->
 
