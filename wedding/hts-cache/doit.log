@@ -1,8 +1,0 @@
-https://preview.ldpdemo.com/622efeb65cadca00144e330e -O ./wedding -F "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36        (KHTML, like Gecko) Chrome/120.0 Safari/537.36" -%X "Cookie: LADI_FFD=eyJwdiI6eyJlIjoxNzk1Njc5MDYxLCJ2IjoxfX0=; _timenow=1764143059897; LADI_PAGE_PREVIEW=1; LADI_UNIQUE_ID=6486dd1b-08a7-473b-8b9a-818032d4cc2a" -r4 +https://preview.ldpdemo.com/622efeb65cadca00144e330e/* +*.css +*.js +*.png +*.jpg +*.jpeg +*.gif +*.svg +*.webp +*.ico +*.woff +*.woff2 +*.ttf +*.otf +*.mp4 +*.webm +*.m3u8 +*.ts +*.w.ladicdn.com/* +*.ladicdn.com/* +fonts.googleapis.com/* +*.a.ladipage.com/* +preview.ldpdemo.com/* +img.youtube.com/* -s0 -v
-File generated automatically on Wed, 26 Nov 2025 02:50:56, do NOT edit
-
-To update a mirror, just launch httrack without any parameters
-The existing cache will be used (and modified)
-To have other options, retype all parameters and launch HTTrack
-To continue an interrupted mirror, just launch httrack without any parameters
-
